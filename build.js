@@ -157,7 +157,13 @@ function layout({ title, description, current, body, canonical }) {
   <meta name="color-scheme" content="light">
   ${baseUrl && canonical ? `<link rel="canonical" href="${esc(abs(canonical))}">` : ''}
   <link rel="alternate" type="application/rss+xml" title="${esc(site.title)}" href="${u('/feed.xml')}">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5/index.css">${
+    body.includes('class="prose"')
+      ? `
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-serif-4@5/opsz.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-serif-4@5/opsz-italic.css">`
+      : ''
+  }
   <link rel="stylesheet" href="${u('/style.css')}?v=${CSS_VERSION}">
 </head>
 <body>
