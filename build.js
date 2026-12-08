@@ -136,6 +136,9 @@ function layout({ title, description, current, body, canonical }) {
     ([href, label]) =>
       `<a href="${u(href)}"${current === href ? ' aria-current="page"' : ''}>${label}</a>`
   ).join('\n        ');
+  const socials = [...(site.socials || []), { label: 'RSS', url: u('/feed.xml') }]
+    .map((s) => `<a href="${esc(s.url)}">${esc(s.label)}</a>`)
+    .join('\n        ');
   return `<!doctype html>
 <html lang="${esc(site.language || 'en')}">
 <head>
@@ -143,9 +146,10 @@ function layout({ title, description, current, body, canonical }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(fullTitle)}</title>
   <meta name="description" content="${esc(description || site.description || '')}">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   ${baseUrl && canonical ? `<link rel="canonical" href="${esc(abs(canonical))}">` : ''}
   <link rel="alternate" type="application/rss+xml" title="${esc(site.title)}" href="${u('/feed.xml')}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5/index.css">
   <link rel="stylesheet" href="${u('/style.css')}">
 </head>
 <body>
@@ -160,7 +164,9 @@ function layout({ title, description, current, body, canonical }) {
 ${body}
     </main>
     <footer class="site-footer">
-      <a href="${u('/feed.xml')}">RSS</a>
+      <div class="socials">
+        ${socials}
+      </div>
     </footer>
   </div>
 </body>
@@ -270,11 +276,6 @@ ${loadPage('intro')}
 <section>
 <h2>Essays</h2>
 ${essayList(essays)}
-</section>
-<section>
-<h2>Recent links</h2>
-${linkList(links.slice(0, 5))}
-${links.length > 5 ? `<p class="more"><a href="${u('/links/')}">All links →</a></p>` : ''}
 </section>`,
     })
   );

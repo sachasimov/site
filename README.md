@@ -43,7 +43,9 @@ A link has `date`, `url`, `title` and an optional one-line `note`:
 ]
 ```
 
-The home page lists every essay and the 5 most recent links. `/feed.xml` covers both, newest first, capped at 50 items.
+The home page shows the intro and every essay; links live on `/links/`. `/feed.xml` covers both, newest first, capped at 50 items.
+
+Footer links come from `socials` in `site.json` (`label` and `url` each); RSS is always added last.
 
 ## Deploy
 

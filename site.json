@@ -3,5 +3,11 @@
   "description": "Essays and links.",
   "author": "Sacha Uzan",
   "language": "en",
-  "url": "https://2s2a1h.com"
+  "url": "https://2s2a1h.com",
+  "socials": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/sachasimov"
+    }
+  ]
 }
