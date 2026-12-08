@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
+import crypto from 'node:crypto';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const CONTENT = path.join(ROOT, 'content');
@@ -16,6 +17,13 @@ const baseUrl = (site.url || '').replace(/\/+$/, '');
 // Path prefix when the site lives under a subpath (e.g. https://user.github.io/site → "/site").
 const BASE = baseUrl ? new URL(baseUrl).pathname.replace(/\/+$/, '') : '';
 const u = (p) => BASE + p;
+
+// Cache-bust the stylesheet: the link changes whenever style.css does.
+const CSS_VERSION = crypto
+  .createHash('sha1')
+  .update(fs.readFileSync(path.join(ROOT, 'static', 'style.css')))
+  .digest('hex')
+  .slice(0, 8);
 
 // ---------- helpers ----------
 
@@ -150,7 +158,7 @@ function layout({ title, description, current, body, canonical }) {
   ${baseUrl && canonical ? `<link rel="canonical" href="${esc(abs(canonical))}">` : ''}
   <link rel="alternate" type="application/rss+xml" title="${esc(site.title)}" href="${u('/feed.xml')}">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5/index.css">
-  <link rel="stylesheet" href="${u('/style.css')}">
+  <link rel="stylesheet" href="${u('/style.css')}?v=${CSS_VERSION}">
 </head>
 <body>
   <div class="wrap">
