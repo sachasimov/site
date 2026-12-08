@@ -1,6 +1,7 @@
 ---
 title: Nobody Cares About Abundance
 date: 2026-11-24
+draft: true
 ---
 
 Every AI lab says the same thing. AI will cure cancer, make energy almost free, compress a century of science into ten years. Abundance for everyone.
