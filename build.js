@@ -135,7 +135,6 @@ function loadPage(name) {
 const NAV = [
   ['/essays/', 'Essays'],
   ['/links/', 'Links'],
-  ['/about/', 'About'],
 ];
 
 function layout({ title, description, current, body, canonical }) {
@@ -322,16 +321,6 @@ ${e.html}
   write(
     'links/index.html',
     layout({ title: 'Links', current: '/links/', canonical: '/links/', body: `<h1>Links</h1>\n${linksByYear(links)}` })
-  );
-
-  write(
-    'about/index.html',
-    layout({
-      title: 'About',
-      current: '/about/',
-      canonical: '/about/',
-      body: `<h1>About</h1>\n<div class="prose">\n${loadPage('about')}\n</div>`,
-    })
   );
 
   write(

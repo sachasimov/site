@@ -1,1 +1,1 @@
-Building [Linkup](https://linkup.so) and wondering at the glorious strangeness of being.
+Building [Linkup](https://linkup.so) and wondering at the improbable necessity of being.

@@ -55,7 +55,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .intro p:last-child { margin-bottom: 0; }
 .intro a { text-decoration: underline; text-underline-offset: .25em; text-decoration-color: #bbb; }
 
-/* Page titles (Essays, Links, About) and section labels: # essays */
+/* Page titles (Essays, Links) and section labels: # essays */
 main > h1 { color: var(--muted); text-transform: lowercase; margin-bottom: 1.5rem; }
 main > h1::before { content: "# "; color: var(--faint); }
 section + section { margin-top: 3.5rem; }

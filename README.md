@@ -1,6 +1,6 @@
 # site
 
-Minimal personal site: essays, links, about, RSS. A single Node script (`build.js`) turns `content/` into static HTML in `dist/`. The only dependency is [marked](https://marked.js.org).
+Minimal personal site: essays, links, RSS. A single Node script (`build.js`) turns `content/` into static HTML in `dist/`. The only dependency is [marked](https://marked.js.org).
 
 ## Use
 
@@ -18,7 +18,6 @@ npm run dev        # build + serve
 | Essays | `content/essays/<slug>.md` → `/essays/<slug>/` |
 | Links | `content/links.json` |
 | Home intro | `content/intro.md` |
-| About page | `content/about.md` |
 | Site settings | `site.json` |
 | CSS and other static files | `static/` (copied as-is to `dist/`) |
 
